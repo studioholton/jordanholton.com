@@ -12,8 +12,6 @@ apk add mysql-client \
         git \
         procps \
         npm \
-        libmcrypt-dev \
-        libmcrypt \
         libltdl \
         libpng-dev \
         $PHPIZE_DEPS #comes from the php:7.x-fpm-alpine image
