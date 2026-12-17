@@ -1,5 +1,8 @@
 echo "Installing Xdebug extension..."
-pie install xdebug/xdebug
+# Xdebug 3.5.x stops at PHP 8.5; the first release that supports 8.6 is the
+# 3.6 alpha. Move to a stable 3.6 tag once one ships.
+XDEBUG_VERSION="${XDEBUG_VERSION:-3.6.0alpha1}"
+pie install "xdebug/xdebug:${XDEBUG_VERSION}"
 docker-php-ext-enable xdebug
 
 echo "Configuring Xdebug 3..."

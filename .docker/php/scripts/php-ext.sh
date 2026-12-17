@@ -1,10 +1,10 @@
-echo "Installing mcrypt extension..."
-pie install pecl/mcrypt
-docker-php-ext-enable mcrypt
-
 # Install php-redis via PIE
 echo "Installing redis extension..."
-pie install phpredis/phpredis
+# phpredis 6.3.0 doesn't build on PHP 8.6 and corrupts the heap under ZTS
+# (phpredis/phpredis#2976); the 8.6 fpm images are ZTS. Pin the 6.4.0 release
+# candidate and move to 6.4.0 once it ships.
+PHPREDIS_VERSION="${PHPREDIS_VERSION:-6.4.0RC3}"
+pie install "phpredis/phpredis:${PHPREDIS_VERSION}"
 docker-php-ext-enable redis
 
 # Install opcache (built-in extension)

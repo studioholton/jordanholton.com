@@ -1,4 +1,4 @@
-FROM php:8.5.1-fpm-alpine3.23
+FROM php:8.6.1-fpm-alpine3.25
 
 # copy the setup scripts
 WORKDIR /tmp
